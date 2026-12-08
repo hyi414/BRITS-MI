@@ -1,20 +1,12 @@
-# Clinical-Association Benchmark
+# Clinical association simulation
 
-Use `python simulation/run_simulation.py --experiment clinical --help` from the
-repository root. The [main simulation guide](../README.md) lists method choices,
-settings, and output files. This folder preserves the manuscript implementation
-and its dependency chain; the reusable package API is in `src/brits_mi/`.
+Figure 2 and Table 2 use 200 cohorts of 500 subjects (seeds 1200000–1200199), at 20%, 40% and 60% target missingness. Each cohort contains irregularly spaced AST, ALT and platelet measurements. A logistic regression relates the outcome to biomarker levels, slopes, interactions and clinical covariates. The table reports the nine biomarker coefficients; the figure summarizes their recovery across cohorts.
 
-| Component | Function and file | Returns |
-| --- | --- | --- |
-| Data generation and masking | `generate_locked_dataset` in `scripts/run_default_mice_clinical_association_sensitivity.py` | Complete and observed trajectories, masks, covariates, and outcome |
-| Recurrent model fitting | `fit_fold_model` in `scripts/run_neural_brits_mi_downstream_gradient.py` | Trained fold-specific model and fitting diagnostics |
-| Recurrent imputation | `cross_fitted_completions` in the same file | Stochastic trajectories and fold diagnostics |
-| Conditional-mean anchor | `missforest_anchor` in `scripts/test_anchored_brits_mi_blend.py` | R missForest conditional-mean trajectory |
-| Anchored imputation distribution | `blend_draws` in the same file | Imputed datasets using the specified mean and residual weights |
-| Outcome refitting and evaluation | `evaluate_completions` in `scripts/run_neural_brits_mi_downstream_gradient.py` | Coefficient-level estimates and aggregate recovery metrics |
-| R competing methods | `run_package_imputer` in `scripts/package_default_imputation.py` | Imputed predictor frames and package metadata |
+```sh
+python simulation/run_simulation.py --output build/clinical --execute
+python reproduction/run.py --clinical-fits build/clinical --output build/refitted
+```
 
-Historical filenames are retained for reproducibility; a filename beginning
-with `test_` here denotes an experiment component, not a pytest unit test.
-No data-generating or fitting equations were changed by the folder reorganization.
+Omit `--execute` to print the commands, or use `--runs 1 --workers 1` for a single cohort per masking percentage. `--methods` accepts `brits`, `mice`, `missforest` and `baselines`. The baselines include mean imputation, full data and complete cases.
+
+The BRITS-MI analysis uses 50 direct imputation draws per cohort. [run_direct.py](run_direct.py) fits the recurrent imputer, refits the outcome regression in each dataset, and writes coefficients, standard errors, coverage indicators and imputation errors by seed. The [cohort estimates](../../reproduction/data/) are the inputs to Figure 2 and Table 2. Complete-case entries marked NE have no estimable regression.

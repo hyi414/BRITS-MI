@@ -8,7 +8,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-R_SCRIPT = ROOT / "scripts" / "run_package_default_imputer.R"
+R_SCRIPT = ROOT / "scripts" / "impute.R"
 
 
 def run_package_imputer(

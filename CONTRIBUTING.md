@@ -1,20 +1,5 @@
 # Contributing
 
-Use a focused branch and include a test for every behavioral change. Before
-opening a pull request, run:
+Open a pull request with a test for the change. Run `python -m pytest` before submitting. Keep reusable methods in `src/`, synthetic studies in `simulation/` and cohort analyses in `validation/`.
 
-```bash
-ruff check src tests examples scripts validation
-pytest
-python -m build
-```
-
-Do not submit patient-level data, credentials, local absolute paths, or fitted
-objects derived from restricted clinical data. Changes to the simulation DGP or
-default loss weights must update the corresponding configuration and
-reproducibility documentation.
-
-Keep reusable model components in `src/`, simulation orchestration in
-`simulation/`, and cohort masking analysis in `validation/`. Unit tests must
-use generated data only. Preserve matched datasets and masking seeds in method
-comparisons, and document any change to input features or pooling conventions.
+Use only synthetic data in examples and tests. Do not commit participant records, fitted cohort models or credentials.

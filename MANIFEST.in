@@ -1,17 +1,6 @@
-include LICENSE
-include README.md
-include CITATION.cff
-include CONTRIBUTING.md
-include DATA_POLICY.md
-recursive-include configs *.json *.csv
-recursive-include results *.csv *.md *.json *.pdf *.png *.html
-recursive-include docs *.md
+include LICENSE README.md CITATION.cff
 recursive-include examples *.py
-recursive-include reproducibility *.md *.json *.csv *.py
-recursive-include scripts *.py
 recursive-include tests *.py
-recursive-include simulation *.py *.md *.csv *.json *.png *.pdf *.svg
-recursive-include simulation *.R
-include validation/*.py
-include validation/README.md
-include validation/source_manifest.json
+recursive-include reproduction *.py *.csv *.csv.gz *.txt *.md
+recursive-include simulation *.py *.md *.R
+recursive-include validation *.py *.md *.csv

@@ -1,9 +1,4 @@
-"""BRITS-MI-image tree extension and feature-level fusion.
-
-This explicit fit/transform API packages the image-conditioning concept. It is
-not a recurrent BRITS engine and does not implement stochastic MI. It is a new,
-testable API, not a claim to recover an unrecorded historical tuning invocation.
-"""
+"""Image-conditioned biomarker imputation and fibrosis stage classification."""
 
 from __future__ import annotations
 
@@ -204,7 +199,7 @@ def image_inputs(data, idx):
 
 
 def run_image_replicate(n_subjects=500, seed=970000, missing_rate=0.5, config=None):
-    """New deterministic image run with train-only fitting; not archived scores."""
+    """Fit the image pipeline on a simulated cohort and score the held-out subjects."""
     cfg = config or ImageFusionConfig(seed=seed)
     dgp = ExperimentConfig(
         n_subjects=n_subjects,
@@ -249,7 +244,7 @@ def main():
         "--prototype-alpha",
         type=float,
         required=True,
-        help="Must be explicit: historical alpha was not archived",
+        help="Weight on the stage-specific laboratory means (0 to 1)",
     )
     parser.add_argument("--trees", type=int, default=180)
     args = parser.parse_args()

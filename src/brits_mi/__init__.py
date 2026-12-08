@@ -4,7 +4,7 @@ from .calibration import AssociationCalibrationConfig, CalibrationDiagnostics
 from .config import LossWeights, TrainingConfig
 from .imputer import BRITSMultipleImputer
 from .model import BRITSMI
-from .unified import UnifiedBRITSMI, UnifiedConfig
+from .recurrent import RecurrentBRITSMI, RecurrentConfig
 
 __all__ = [
     "BRITSMI",
@@ -13,8 +13,8 @@ __all__ = [
     "CalibrationDiagnostics",
     "LossWeights",
     "TrainingConfig",
-    "UnifiedBRITSMI",
-    "UnifiedConfig",
+    "RecurrentBRITSMI",
+    "RecurrentConfig",
 ]
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
